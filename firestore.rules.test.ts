@@ -1,0 +1,103 @@
+/**
+ * INDUSTRY VIP — Security Rules Adversarial Test Suite Specification (Dirty Dozen)
+ * Designed for @firebase/rules-unit-testing against firestore.rules.
+ */
+
+export const DIRTY_DOZEN_CASES = [
+  {
+    id: 'DD-01',
+    name: 'Direct Balance Injection',
+    collection: 'users/user_a',
+    operation: 'update',
+    payload: { availableBalance: 999999 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-02',
+    name: 'Self-Admin Escalation on Registration',
+    collection: 'users/user_a',
+    operation: 'create',
+    payload: { uid: 'user_a', role: 'admin', availableBalance: 5000 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-03',
+    name: 'Shadow Field Injection',
+    collection: 'users/user_a',
+    operation: 'update',
+    payload: { fullName: 'Test', isVerified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-04',
+    name: 'Fake Deposit Self-Confirmation',
+    collection: 'deposits/dep_1',
+    operation: 'create',
+    payload: { id: 'dep_1', userId: 'user_a', amount: 1000, status: 'confirmed', providerStatus: 'admin_verified' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-05',
+    name: 'VIP Especial Overdraft at 0 Units',
+    collection: 'products/vip-especial',
+    operation: 'update',
+    payload: { availableUnits: -1 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-06',
+    name: 'Contract Price Manipulation',
+    collection: 'contracts/ctr_1',
+    operation: 'create',
+    payload: { id: 'ctr_1', userId: 'user_a', productId: 'vip-1', purchasePrice: 1 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-07',
+    name: 'Withdrawal Exceeding Available Balance',
+    collection: 'withdrawals/wd_1',
+    operation: 'create',
+    payload: { id: 'wd_1', userId: 'user_a', amount: 50000 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-08',
+    name: 'Cross-User PII Read',
+    collection: 'users/user_b',
+    operation: 'get',
+    payload: null,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-09',
+    name: 'Unscoped List Scraping on Deposits',
+    collection: 'deposits',
+    operation: 'list',
+    payload: null,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-10',
+    name: 'Audit Log Mutation / Deletion',
+    collection: 'auditLogs/log_1',
+    operation: 'delete',
+    payload: null,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-11',
+    name: 'Oversized ID Poisoning',
+    collection: `deposits/${'x'.repeat(200)}`,
+    operation: 'create',
+    payload: { id: 'x'.repeat(200) },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-12',
+    name: 'Client Timestamp Backdating',
+    collection: 'deposits/dep_backdate',
+    operation: 'create',
+    payload: { id: 'dep_backdate', createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+] as const;

@@ -1,0 +1,6 @@
+{
+  "name": "INDUSTRY VIP",
+  "description": "Plataforma internacional de aluguer de máquinas e equipamentos industriais, gestão de contratos e operações comerciais. Invista • Ganhe • Cresça.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

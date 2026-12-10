@@ -1,0 +1,359 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Individual user profile and protected financial wallet state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "country": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "referralCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referredBy": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "termsAccepted": { "type": "boolean" },
+        "termsAcceptedAt": { "type": "string", "format": "date-time" },
+        "availableBalance": { "type": "number" },
+        "pendingWithdrawalBalance": { "type": "number" },
+        "totalDeposited": { "type": "number" },
+        "totalWithdrawn": { "type": "number" },
+        "totalEarned": { "type": "number" },
+        "activeOperationId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "boundAccountName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "boundAccountNumber": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "boundAccountType": { "type": "string", "enum": ["", "M-PESA", "Movitel", "Banco"] },
+        "preferredLanguage": { "type": "string", "enum": ["pt", "en"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phone",
+        "country",
+        "referralCode",
+        "referredBy",
+        "role",
+        "accountStatus",
+        "termsAccepted",
+        "termsAcceptedAt",
+        "availableBalance",
+        "pendingWithdrawalBalance",
+        "totalDeposited",
+        "totalWithdrawn",
+        "totalEarned",
+        "activeOperationId",
+        "preferredLanguage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IndustrialProduct": {
+      "title": "IndustrialProduct",
+      "description": "VIP industrial equipment tier with pricing, projected revenue, duration, and inventory stock.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "descriptionEn": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "imageKey": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "price": { "type": "number" },
+        "projectedDailyRevenue": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "isLimited": { "type": "boolean" },
+        "totalUnits": { "type": "number" },
+        "availableUnits": { "type": "number" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "lastContractId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "code",
+        "name",
+        "nameEn",
+        "category",
+        "description",
+        "descriptionEn",
+        "imageKey",
+        "price",
+        "projectedDailyRevenue",
+        "durationDays",
+        "isLimited",
+        "totalUnits",
+        "availableUnits",
+        "active",
+        "sortOrder",
+        "lastContractId",
+        "updatedAt"
+      ]
+    },
+    "EquipmentContract": {
+      "title": "EquipmentContract",
+      "description": "Industrial equipment participation contract bound to real lease verification and admin-verified payouts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "purchasePrice": { "type": "number" },
+        "projectedDailyRevenue": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "realizedRevenue": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_activation", "active", "completed", "cancelled"] },
+        "leaseVerificationStatus": { "type": "string", "enum": ["awaiting_lease_proof", "verified_lease"] },
+        "leaseReference": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "serverSignature": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userEmail",
+        "productId",
+        "productCode",
+        "productName",
+        "purchasePrice",
+        "projectedDailyRevenue",
+        "durationDays",
+        "realizedRevenue",
+        "status",
+        "leaseVerificationStatus",
+        "leaseReference",
+        "serverSignature",
+        "startDate",
+        "endDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DepositRecord": {
+      "title": "DepositRecord",
+      "description": "Deposit request prepared for authorized payment provider verification or admin validation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["mpesa", "emola", "bank_transfer", "card_gateway"] },
+        "transactionReference": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "proofReference": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "providerStatus": { "type": "string", "enum": ["awaiting_provider_verification", "provider_webhook_verified", "admin_verified", "rejected"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "rejected"] },
+        "serverIntentHash": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "reviewedBy": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "reviewNote": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userEmail",
+        "amount",
+        "paymentMethod",
+        "transactionReference",
+        "proofReference",
+        "providerStatus",
+        "status",
+        "serverIntentHash",
+        "reviewedBy",
+        "reviewNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "User withdrawal request bounded by available balance and processed by authorized administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "payoutMethod": { "type": "string", "enum": ["mpesa", "emola", "bank_transfer"] },
+        "destinationAccount": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "operationReference": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "approved", "paid", "rejected"] },
+        "reviewedBy": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "reviewNote": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userEmail",
+        "amount",
+        "payoutMethod",
+        "destinationAccount",
+        "operationReference",
+        "status",
+        "reviewedBy",
+        "reviewNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LedgerTransaction": {
+      "title": "LedgerTransaction",
+      "description": "Immutable operational and financial ledger record for user accounts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["deposit_request", "deposit_confirmed", "purchase", "revenue_payout", "withdrawal_request", "withdrawal_paid", "withdrawal_rejected"] },
+        "amount": { "type": "number" },
+        "direction": { "type": "string", "enum": ["credit", "debit", "neutral"] },
+        "reference": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "relatedDocId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "amount", "direction", "reference", "description", "relatedDocId", "createdAt"]
+    },
+    "CompanyLedgerEntry": {
+      "title": "CompanyLedgerEntry",
+      "description": "Admin-recorded corporate industrial lease revenue and operating expense entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["revenue", "expense"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "amount": { "type": "number" },
+        "description": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "leaseReference": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "kind", "category", "amount", "description", "leaseReference", "recordedBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only security and operation audit trail.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "actorRole": { "type": "string", "enum": ["user", "admin"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetCollection": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "serverSignature": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "actorRole", "action", "targetCollection", "targetId", "summary", "serverSignature", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Internal platform notifications sent to a specific user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "category": { "type": "string", "enum": ["finance", "contract", "security", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "category", "read", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support request created by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["deposits", "withdrawals", "contracts", "account", "technical"] },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userEmail", "subject", "category", "message", "status", "adminReply", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Registry of authorized platform administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User profiles and protected financial balances."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/IndustrialProduct" },
+      "description": "VIP industrial equipment catalog with live stock availability."
+    },
+    "/contracts/{contractId}": {
+      "schema": { "$ref": "#/entities/EquipmentContract" },
+      "description": "User industrial equipment rental contracts."
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/DepositRecord" },
+      "description": "Deposit payment intents and verification records."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "User withdrawal requests and payout processing states."
+    },
+    "/ledgerTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/LedgerTransaction" },
+      "description": "Immutable operational and financial transaction history."
+    },
+    "/companyLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/CompanyLedgerEntry" },
+      "description": "Admin corporate revenue and expense accounting ledger."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only security and administrative audit logs."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Internal notifications per user."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets and administrative responses."
+    }
+  }
+}
